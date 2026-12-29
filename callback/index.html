@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tesla 授權結果</title></head>
+<body style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px;line-height:1.6">
+<h1 id="t">Tesla 授權結果</h1><p id="m"></p>
+<textarea id="c" readonly style="width:100%;height:120px;font-size:15px"></textarea>
+<p><button id="b" style="font-size:18px;padding:10px 20px">複製</button></p>
+<script>
+var p=new URLSearchParams(location.search),code=p.get('code'),err=p.get('error');
+var t=document.getElementById('t'),m=document.getElementById('m'),c=document.getElementById('c');
+if(code){t.textContent='授權成功';m.textContent='請把下面這整段複製貼給助理（10 分鐘內有效）：';c.value='code='+code+'\nstate='+(p.get('state')||'');}
+else if(err){t.textContent='授權失敗';c.value=err+': '+(p.get('error_description')||'');}
+else{m.textContent='沒有收到授權碼。';c.style.display='none';document.getElementById('b').style.display='none';}
+document.getElementById('b').onclick=function(){c.select();navigator.clipboard?navigator.clipboard.writeText(c.value):document.execCommand('copy');this.textContent='已複製';};
+</script></body></html>
